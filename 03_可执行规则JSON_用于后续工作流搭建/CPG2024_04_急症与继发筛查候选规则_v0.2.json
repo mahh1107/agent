@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.2",
+  "source_id": "CPG2024",
+  "source_title": "Chinese clinical practice guideline for hypertension, 2024",
+  "status": "candidate_rules_require_clinical_review",
+  "rules": [
+    {
+      "id": "CPG2024_MARKED_BP_EVALUATION",
+      "level": "L1",
+      "when_any": ["sbp_gt_180", "dbp_gt_120"],
+      "output_code": "urgent_assessment_for_new_or_worsening_target_organ_damage",
+      "human_review": "emergency_or_clinician"
+    },
+    {
+      "id": "CPG2024_SECONDARY_SCREENING_ENTRY",
+      "level": "L1",
+      "when_any": ["newly_diagnosed_hypertension", "onset_age_under_40", "resistant_hypertension", "secondary_hypertension_clinical_clue", "extensive_hypertension_mediated_organ_damage"],
+      "output_code": "secondary_hypertension_screening_assessment_suggested",
+      "human_review": "clinician_or_relevant_specialist"
+    },
+    {
+      "id": "CPG2024_PA_SCREENING_ENTRY",
+      "level": "L2",
+      "when": "hypertension_present",
+      "output_code": "clinician_primary_aldosteronism_screening_assessment_suggested",
+      "human_review": "clinician_or_endocrinology"
+    }
+  ],
+  "excluded_from_automation": ["emergency_bp_lowering", "emergency_drug_selection", "renal_denervation_selection", "arr_testing", "confirmatory_testing", "drug_washout"]
+}

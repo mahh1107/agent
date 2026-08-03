@@ -1,0 +1,75 @@
+{
+  "schema_version": "0.1",
+  "source": {
+    "document": "中国高血压防治指南（2024年修订版）",
+    "pages": "603–614（PDF第1–12页）",
+    "tables": ["表5", "表6", "表7", "表8", "表9"],
+    "figures": ["图1", "图2"]
+  },
+  "safety_boundary": "仅为临床决策支持候选规则；不得用于自动确诊、开立处方或替代医师评估。",
+  "input_contract": {
+    "required_for_measurement_interpretation": ["measurement_context", "sbp", "dbp", "is_on_antihypertensive_medication"],
+    "required_for_diagnosis_candidate": ["measurement_context", "measurement_protocol_complete", "measurement_count_or_days", "sbp", "dbp", "is_on_antihypertensive_medication"],
+    "required_for_risk_stratification_candidate": ["office_sbp", "office_dbp", "risk_factor_count", "target_organ_damage", "ckd_stage", "diabetes_status", "clinical_complications"],
+    "missing_data_policy": "任何关键输入缺失时，输出待补充项目与人工复核提示，不输出确定性诊断或最终风险分层。"
+  },
+  "l1_rules": [
+    {
+      "id": "CHG2024-L1-DX-01",
+      "topic": "诊室血压诊断候选",
+      "condition": "未使用降压药；非同日3次规范化诊室测量；收缩压>=140 mmHg 或 舒张压>=90 mmHg",
+      "output": "满足诊室血压高血压诊断阈值；需结合完整诊断性评估由临床人员确认",
+      "human_review_required": true
+    },
+    {
+      "id": "CHG2024-L1-DX-02",
+      "topic": "家庭血压诊断候选",
+      "condition": "未使用降压药；连续5–7天规范化家庭血压测量，按所有读数平均；收缩压>=135 mmHg 或 舒张压>=85 mmHg",
+      "output": "满足家庭血压高血压诊断阈值；需由临床人员确认",
+      "human_review_required": true
+    },
+    {
+      "id": "CHG2024-L1-DX-03",
+      "topic": "动态血压诊断候选",
+      "condition": "未使用降压药；24h平均>=130/80 mmHg，或日间/清醒平均>=135/85 mmHg，或夜间/睡眠平均>=120/70 mmHg",
+      "output": "满足相应动态血压高血压诊断阈值；需检查动态监测质量并由临床人员确认",
+      "human_review_required": true
+    },
+    {
+      "id": "CHG2024-L1-CL-01",
+      "topic": "成人诊室血压分级",
+      "population": "18岁及以上成人",
+      "condition": "基于规范诊室血压；收缩压和舒张压处于不同级别时取较高分级",
+      "bands": [
+        {"label": "正常血压", "sbp": "<120", "dbp": "<80", "connector": "and"},
+        {"label": "正常高值", "sbp": "120–139", "dbp": "80–89", "connector": "or"},
+        {"label": "1级高血压", "sbp": "140–159", "dbp": "90–99", "connector": "or"},
+        {"label": "2级高血压", "sbp": "160–179", "dbp": "100–109", "connector": "or"},
+        {"label": "3级高血压", "sbp": ">=180", "dbp": ">=110", "connector": "or"}
+      ],
+      "human_review_required": true
+    },
+    {
+      "id": "CHG2024-L1-RISK-01",
+      "topic": "心血管风险分层矩阵候选",
+      "condition": "完整输入已获得；按表8将血压列与风险因素/疾病史行交叉",
+      "matrix": {
+        "none": ["低危", "低危", "中危", "高危"],
+        "one_to_two_other_risk_factors": ["低危", "中危", "中-高危", "很高危"],
+        "three_or_more_or_tod_or_ckd3_or_uncomplicated_diabetes": ["中-高危", "高危", "高危", "很高危"],
+        "clinical_complications_or_ckd4_plus_or_complicated_diabetes": ["高-很高危", "很高危", "很高危", "很高危"]
+      },
+      "columns": ["130–139和/或85–89", "140–159和/或90–99", "160–179和/或100–109", ">=180和/或>=110"],
+      "human_review_required": true
+    }
+  ],
+  "clinical_review_triggers": [
+    "正在使用降压药而血压低于诊断阈值",
+    "测量场景、规范性、次数/天数或平均值缺失",
+    "诊室与家庭/动态血压结果不一致",
+    "疑似继发性高血压线索",
+    "靶器官损害、CKD、糖尿病并发症或既往临床心脑血管疾病",
+    "胸痛、气短、神经功能异常、意识改变等急性症状"
+  ],
+  "dify_eligibility": "此文件不直接导入Dify；仅在临床审核后抽取低风险解释性摘要。"
+}

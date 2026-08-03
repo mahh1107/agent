@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.2",
+  "source_id": "CPG2024",
+  "source_title": "Chinese clinical practice guideline for hypertension, 2024",
+  "status": "candidate_rules_require_clinical_review",
+  "rules": [
+    {
+      "id": "CPG2024_MEDICATION_START_HIGH_RISK",
+      "level": "L1",
+      "when_any": [
+        "bp_gte_140_90",
+        "bp_130_139_or_80_89_with_clinical_comorbidity",
+        "bp_130_139_or_80_89_with_target_organ_damage",
+        "bp_130_139_or_80_89_with_three_or_more_cardiovascular_risk_factors"
+      ],
+      "output_code": "clinician_medication_initiation_assessment_suggested",
+      "human_review": "clinician"
+    },
+    {
+      "id": "CPG2024_LIFESTYLE_TRIAL_NON_HIGH_RISK",
+      "level": "L2",
+      "when_all": ["bp_130_139_or_80_89", "simplified_risk_not_high"],
+      "output_code": "lifestyle_intervention_for_3_to_6_months_then_clinician_reassessment",
+      "human_review": "clinician"
+    },
+    {
+      "id": "CPG2024_FAST_TARGET_CONSIDERATION",
+      "level": "L2",
+      "when_all": ["age_under_65", "no_clinical_comorbidity"],
+      "output_code": "consider_target_achievement_within_4_weeks_if_tolerated",
+      "human_review": "clinician"
+    }
+  ],
+  "excluded_from_automation": ["target_selection_for_comorbidity", "acute_stroke_bp_management", "drug_selection", "drug_dose_adjustment"]
+}

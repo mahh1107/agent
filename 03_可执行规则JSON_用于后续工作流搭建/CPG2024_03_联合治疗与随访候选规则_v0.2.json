@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.2",
+  "source_id": "CPG2024",
+  "source_title": "Chinese clinical practice guideline for hypertension, 2024",
+  "status": "candidate_rules_require_clinical_review",
+  "rules": [
+    {
+      "id": "CPG2024_INITIAL_COMBINATION_ASSESSMENT",
+      "level": "L1",
+      "when": "bp_gte_140_90",
+      "output_code": "clinician_initial_combination_therapy_assessment_suggested",
+      "human_review": "clinician"
+    },
+    {
+      "id": "CPG2024_EARLY_MEDICATION_FOLLOWUP",
+      "level": "L1",
+      "when_any": ["medication_started", "medication_changed"],
+      "output_code": "follow_up_in_2_to_4_weeks_until_controlled",
+      "human_review": "clinician"
+    },
+    {
+      "id": "CPG2024_CONTROLLED_FOLLOWUP",
+      "level": "L2",
+      "when": "bp_controlled_after_medication_treatment",
+      "output_code": "consider_follow_up_every_3_months",
+      "human_review": "clinician"
+    }
+  ],
+  "excluded_from_automation": ["drug_class_selection", "combination_selection", "dose_selection", "drug_stop_or_switch", "aspirin_decision"]
+}

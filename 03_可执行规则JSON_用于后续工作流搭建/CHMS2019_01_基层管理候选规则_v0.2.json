@@ -1,0 +1,27 @@
+{
+  "source": "National guideline for hypertension management in China (2019)",
+  "version_status": "historical_candidate_requires_2024_2025_reconciliation",
+  "rules": [
+    {
+      "id": "CHMS2019-FU-001",
+      "purpose": "follow_up_data_completeness",
+      "when": "known_hypertension_follow_up",
+      "then": "collect blood_pressure, medication_use, adherence, adverse_events, lifestyle, body_weight and referral_need",
+      "review_required": true
+    },
+    {
+      "id": "CHMS2019-REF-001",
+      "purpose": "escalation_prompt",
+      "when": "emergency_symptoms OR suspected_secondary_hypertension OR blood_pressure_control_poor",
+      "then": "recommend timely in_person_evaluation_or_referral; do_not_diagnose_or_prescribe",
+      "review_required": true
+    },
+    {
+      "id": "CHMS2019-HBPM-001",
+      "purpose": "home_bp_education",
+      "when": "user_reports_home_blood_pressure",
+      "then": "ask_about_device, measurement_method, repeated_readings and medication_status; state_home_readings_do_not_authorize_self_adjustment",
+      "review_required": true
+    }
+  ]
+}
