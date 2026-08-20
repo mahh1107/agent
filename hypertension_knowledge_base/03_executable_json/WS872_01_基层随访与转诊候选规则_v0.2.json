@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.2",
+  "source_id": "WS872_2025",
+  "source_title": "Primary health care hypertension prevention and management standard, 2025",
+  "status": "candidate_rules_require_clinical_review",
+  "rules": [
+    {
+      "id": "WS872_FOLLOWUP_FREQUENCY",
+      "level": "L1",
+      "when": "diagnosed_hypertension",
+      "branches": [
+        {"if": "blood_pressure_controlled", "output_code": "follow_up_at_least_every_3_months"},
+        {"if": "blood_pressure_not_controlled", "output_code": "follow_up_at_least_monthly_until_controlled"}
+      ],
+      "human_review": "primary_care_clinician"
+    },
+    {
+      "id": "WS872_REFERRAL_INITIAL_VISIT",
+      "level": "L1",
+      "when_any": [
+        "markedly_elevated_bp_uncontrolled_after_short_term_management",
+        "suspected_new_cardiac_cerebral_or_renal_complication",
+        "pregnancy_or_lactation",
+        "onset_age_under_30",
+        "proteinuria_or_hematuria",
+        "hypokalemia_not_explained_by_diuretic",
+        "paroxysmal_hypertension_with_related_symptoms",
+        "large_interarm_systolic_bp_difference",
+        "need_for_secondary_cause_diagnostic_workup"
+      ],
+      "output_code": "referral_to_higher_level_facility_suggested",
+      "human_review": "primary_care_clinician"
+    },
+    {
+      "id": "WS872_REFERRAL_FOLLOWUP",
+      "level": "L1",
+      "when_any": [
+        "bp_not_controlled_on_three_agents_including_diuretic",
+        "marked_bp_variability_hard_to_control",
+        "suspected_difficult_drug_adverse_effect",
+        "serious_disease_or_target_organ_damage_hard_to_manage"
+      ],
+      "output_code": "referral_to_higher_level_facility_suggested",
+      "human_review": "primary_care_clinician"
+    }
+  ],
+  "excluded_from_automation": ["diagnosis_confirmation", "blood_pressure_target_selection", "drug_selection", "drug_dose_adjustment", "short_term_bp_management"]
+}

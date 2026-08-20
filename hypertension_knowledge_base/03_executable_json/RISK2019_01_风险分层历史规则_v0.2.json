@@ -1,0 +1,56 @@
+{
+  "schema_version": "0.2",
+  "source": "高血压患者心血管风险水平分层【更新】（2019），表1",
+  "source_status": "历史来源；必须与2024年指南及最终跨文件规则进行版本核对",
+  "workflow_status": "禁止直接接入生产工作流",
+  "required_inputs": [
+    "规范化血压分层",
+    "是否正在服用降压药",
+    "其他心血管危险因素数量",
+    "靶器官损害情况",
+    "CKD分期",
+    "糖尿病及并发症情况",
+    "临床并发症情况"
+  ],
+  "rules": [
+    {
+      "id": "RISK2019_TABLE1",
+      "level": "L1_candidate",
+      "matrix": {
+        "no_other_risk_factor": {
+          "130_139_or_85_89": "unclassified_in_source",
+          "140_159_or_90_99": "low",
+          "160_179_or_100_109": "moderate",
+          "ge_180_or_ge_110": "high"
+        },
+        "one_to_two_other_risk_factors": {
+          "130_139_or_85_89": "low",
+          "140_159_or_90_99": "moderate",
+          "160_179_or_100_109": "moderate_to_high",
+          "ge_180_or_ge_110": "very_high"
+        },
+        "three_or_more_risk_factors_or_tod_or_ckd3_or_uncomplicated_diabetes": {
+          "130_139_or_85_89": "moderate_to_high",
+          "140_159_or_90_99": "high",
+          "160_179_or_100_109": "high",
+          "ge_180_or_ge_110": "very_high"
+        },
+        "clinical_complication_or_ckd4plus_or_complicated_diabetes": {
+          "130_139_or_85_89": "high_to_very_high",
+          "140_159_or_90_99": "very_high",
+          "160_179_or_100_109": "very_high",
+          "ge_180_or_ge_110": "very_high"
+        }
+      },
+      "missing_data_output": "风险信息不完整，不能完成分层",
+      "human_review": "心血管/高血压专科临床负责人",
+      "production_use": "requires_cross_source_validation"
+    }
+  ],
+  "excluded_from_automation": [
+    "治疗启动",
+    "血压目标",
+    "药物选择和剂量",
+    "抗血小板和降脂降糖治疗"
+  ]
+}

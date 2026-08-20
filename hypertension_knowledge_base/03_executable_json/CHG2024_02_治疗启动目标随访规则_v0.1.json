@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.1",
+  "source": {
+    "document": "中国高血压防治指南（2024年修订版）",
+    "pages": "615–638（PDF第13–36页）",
+    "tables": ["表10", "表11", "表12", "表13", "表14", "表15", "表16", "表17", "表18", "表19", "表20"],
+    "figures": ["图3", "图4", "图5"]
+  },
+  "safety_boundary": "以下均是临床决策支持候选规则，不得自动开立、停用、调整任何药物，也不得自动替代急症或专科转诊决定。",
+  "required_inputs": ["office_sbp", "office_dbp", "cv_risk_level", "comorbidities", "age", "frailty_or_tolerance", "current_medications", "home_or_ambulatory_bp_when_available"],
+  "l2_candidate_rules": [
+    {
+      "id": "CHG2024-L2-TX-01",
+      "topic": "启动降压药物治疗",
+      "conditions": [
+        "血压>=160/100 mmHg",
+        "血压140–159/90–99 mmHg且心血管风险中危及以上",
+        "血压130–139/85–89 mmHg且心血管风险高危/很高危"
+      ],
+      "output": "提示应由临床人员评估并启动降压药物治疗",
+      "human_review_required": true
+    },
+    {
+      "id": "CHG2024-L2-TX-02",
+      "topic": "低危1级高血压初始路径",
+      "condition": "血压140–159/90–99 mmHg且低危",
+      "output": "提示生活方式干预4–12周；如仍未达标，提示尽早由临床人员评估药物治疗",
+      "human_review_required": true
+    },
+    {
+      "id": "CHG2024-L2-TX-03",
+      "topic": "诊室血压目标候选",
+      "conditions": [
+        "高危/很高危或有合并症：可耐受时<130/80 mmHg",
+        "一般患者：<140/90 mmHg；可耐受时进一步<130/80 mmHg",
+        "65–79岁：<140/90 mmHg；可耐受时<130/80 mmHg",
+        ">=80岁：<150/90 mmHg；可耐受时<140/90 mmHg"
+      ],
+      "output": "显示候选目标及耐受性、衰弱、合并症与不良反应复核提示",
+      "human_review_required": true
+    },
+    {
+      "id": "CHG2024-L2-TX-04",
+      "topic": "联合治疗候选",
+      "condition": "血压>=160/100 mmHg；或高于目标20/10 mmHg的高危/很高危；或单药治疗未达标；1级高血压可酌情小剂量联合",
+      "output": "提示临床人员评估联合治疗；优先核对禁忌证、肾功能、电解质、心率和合并症",
+      "human_review_required": true
+    },
+    {
+      "id": "CHG2024-L2-FU-01",
+      "topic": "随访间隔候选",
+      "condition": "开始治疗前3个月",
+      "output": "建议每月随访1次；之后按风险、达标和复杂程度决定1–3个月或2–4周随访",
+      "human_review_required": true
+    },
+    {
+      "id": "CHG2024-L2-REF-01",
+      "topic": "专科评估候选",
+      "condition": "已使用至少3种降压药，血压仍未达标",
+      "output": "提示考虑转至高血压专科诊治",
+      "human_review_required": true
+    }
+  ],
+  "hard_exclusions_from_automation": [
+    "药物名称、剂量、滴定、停药或替换",
+    "孕产期、儿童、衰弱高龄、CKD或电解质异常患者的个体化方案",
+    "抗血小板、抗凝、降脂、降糖、降尿酸处方",
+    "RDN或其他器械治疗、传统医学治疗",
+    "任何急性症状或疑似高血压急症"
+  ],
+  "dify_eligibility": "不可直接导入Dify；后续仅导出患者教育性L3摘要。"
+}

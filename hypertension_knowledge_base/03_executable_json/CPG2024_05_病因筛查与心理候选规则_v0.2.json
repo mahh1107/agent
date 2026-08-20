@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.2",
+  "source_id": "CPG2024",
+  "source_title": "Chinese clinical practice guideline for hypertension, 2024",
+  "status": "candidate_rules_require_clinical_review",
+  "rules": [
+    {
+      "id": "CPG2024_PPGL_SCREENING_ENTRY",
+      "level": "L2",
+      "when_any": ["paroxysmal_hypertension_with_headache_palpitations_sweating", "adrenal_incidentaloma", "ppgl_or_related_syndrome_family_history", "unexplained_myocardial_injury_or_stress_cardiomyopathy"],
+      "output_code": "ppgl_specialist_screening_assessment_suggested",
+      "human_review": "endocrinology_or_hypertension_specialist"
+    },
+    {
+      "id": "CPG2024_RAS_SCREENING_ENTRY",
+      "level": "L2",
+      "when_any": ["early_onset_or_suddenly_worsened_hypertension", "resistant_hypertension", "recurrent_flash_pulmonary_edema", "creatinine_rises_after_acei_or_arb", "unilateral_kidney_atrophy", "abdominal_vascular_bruit"],
+      "output_code": "renal_artery_stenosis_specialist_assessment_suggested",
+      "human_review": "nephrology_or_vascular_specialist"
+    },
+    {
+      "id": "CPG2024_MENTAL_HEALTH_SCREEN_ENTRY",
+      "level": "L2",
+      "when": "hypertension_with_anxiety_or_depressive_symptoms",
+      "output_code": "consider_phq9_or_gad7_screening_and_mental_health_evaluation",
+      "human_review": "clinician_or_mental_health_specialist"
+    }
+  ],
+  "excluded_from_automation": ["arr_cutoff_interpretation", "confirmatory_testing", "drug_washout_or_switch", "imaging_selection", "cpap_pressure_setting", "genetic_test_interpretation", "psychiatric_drug_selection"]
+}

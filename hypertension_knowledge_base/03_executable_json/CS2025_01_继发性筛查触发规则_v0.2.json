@@ -1,0 +1,52 @@
+{
+  "schema_version": "0.2",
+  "source_id": "CS2025",
+  "source_title": "Secondary hypertension screening and diagnosis consensus, China, 2025",
+  "status": "candidate_rules_require_clinical_review",
+  "rules": [
+    {
+      "id": "CS2025_SECONDARY_SCREEN_TRIGGER",
+      "level": "L1",
+      "when_any": [
+        "age_under_30_with_grade_2_or_severe_hypertension",
+        "resistant_hypertension",
+        "blood_pressure_worsens_despite_regular_treatment",
+        "recurrent_or_spontaneous_hypokalemia",
+        "hypertensive_emergency_or_evident_target_organ_damage",
+        "clinical_clue_of_endocrine_kidney_osas_ppgl_or_drug_related_cause"
+      ],
+      "output_code": "secondary_hypertension_assessment_suggested",
+      "human_review": "hypertension_or_relevant_specialist"
+    },
+    {
+      "id": "CS2025_HYPOKALEMIA_PATH",
+      "level": "L2",
+      "when_all": [
+        "hypertension_present",
+        "hypokalemia_or_recurrent_hypokalemia"
+      ],
+      "output_code": "assess_primary_aldosteronism_and_other_secondary_causes",
+      "human_review": "endocrinology_or_nephrology"
+    },
+    {
+      "id": "CS2025_OSAS_PATH",
+      "level": "L2",
+      "when_any": [
+        "hypertension_with_snoring_or_witnessed_apnea",
+        "daytime_sleepiness",
+        "obesity_with_morning_hypertension_or_nondipping_pattern",
+        "resistant_hypertension"
+      ],
+      "output_code": "sleep_apnea_screening_consideration",
+      "human_review": "sleep_medicine_or_respiratory_specialist"
+    }
+  ],
+  "excluded_from_automation": [
+    "confirmatory_tests",
+    "test_ordering",
+    "drug_stop_or_substitution",
+    "potassium_replacement",
+    "etiology_specific_treatment",
+    "surgery_or_intervention"
+  ]
+}
